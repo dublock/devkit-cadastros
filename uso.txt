@@ -1,0 +1,38 @@
+DevKit Cadastros 2.1.0 para Google Chrome
+
+INSTALAÇÃO
+
+1. Extraia o ZIP em uma pasta que você possa manter no computador.
+2. Abra chrome://extensions na barra de endereços do Google Chrome.
+3. Ative o Modo do desenvolvedor.
+4. Clique em Carregar sem compactação.
+5. Selecione a pasta devkit-cadastros, que contém o arquivo manifest.json.
+6. Se quiser, abra o menu de extensões e fixe DevKit Cadastros na barra.
+
+GERADORES
+
+Escolha o tipo de dado e use Gerar ou pressione Enter no campo Quantidade.
+O popup começa com um UUID v4 e aceita de 1 a 500 resultados por geração.
+Use Com pontuação para os tipos que têm máscara. O botão ao lado do
+resultado copia um valor. Copiar todos copia um valor por linha.
+
+Tipos disponíveis:
+  • UUID v4
+  • CPF, CNH, RG (SSP-SP)
+  • CNPJ numérico e alfanumérico, com dígitos verificadores
+  • Placas Mercosul e antigas
+  • CEP, nome completo, e-mail de exemplo e celular com DDD
+
+Os valores são gerados para testes e podem coincidir por acaso com dados
+cadastrados. O CEP é sintético, sem consulta de endereço. Os e-mails usam
+example.com. Os CNPJs gerados usam o sufixo de estabelecimento 0001.
+
+JSON E XML
+
+Cole o conteúdo na aba correspondente. Escolha 2 ou 4 espaços e clique
+em Formatar, ou use Compactar. Copiar resultado copia o texto exibido.
+O JSON mantém os tokens originais, inclusive números grandes e chaves
+repetidas. O XML preserva conteúdo misto e trechos com xml:space="preserve".
+A formatação e a compactação ajustam os espaços entre elementos.
+
+Toda a geração e formatação ocorre localmente, sem serviços externos.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevKit Cadastros</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="icons/icon48.png" width="36" height="36" alt="">
+      <h1>DevKit Cadastros</h1>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Ferramentas">
+      <button id="tab-generator" role="tab" aria-selected="true" aria-controls="generator" type="button">Geradores</button>
+      <button id="tab-json" role="tab" aria-selected="false" aria-controls="json" tabindex="-1" type="button">JSON</button>
+      <button id="tab-xml" role="tab" aria-selected="false" aria-controls="xml" tabindex="-1" type="button">XML</button>
+    </div>
+
+    <section id="generator" role="tabpanel" aria-labelledby="tab-generator">
+      <form id="generate-form" class="card" novalidate>
+        <div class="form-grid">
+          <label class="field" for="generator-type">
+            Tipo de dado
+            <select id="generator-type">
+              <optgroup label="Identificadores">
+                <option value="uuid">UUID v4</option>
+              </optgroup>
+              <optgroup label="Documentos">
+                <option value="cpf">CPF</option>
+                <option value="cnpj">CNPJ numérico</option>
+                <option value="cnpj-alpha">CNPJ alfanumérico</option>
+                <option value="rg">RG (SP)</option>
+                <option value="cnh">CNH</option>
+              </optgroup>
+              <optgroup label="Veículos">
+                <option value="plate-mercosul">Placa Mercosul</option>
+                <option value="plate-old">Placa antiga</option>
+              </optgroup>
+              <optgroup label="Cadastro">
+                <option value="cep">CEP</option>
+                <option value="name">Nome completo</option>
+                <option value="email">E-mail</option>
+                <option value="phone">Celular com DDD</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="field" for="quantity">
+            Quantidade
+            <input id="quantity" type="number" min="1" max="500" value="1" inputmode="numeric" aria-describedby="generator-error">
+          </label>
+        </div>
+        <div class="generate-actions">
+          <label class="check"><input id="punctuation" type="checkbox" checked> Com pontuação</label>
+          <button class="button primary" type="submit">Gerar</button>
+        </div>
+        <p id="generator-note" class="note" hidden></p>
+        <p id="generator-error" class="error" role="alert"></p>
+      </form>
+
+      <div class="result-heading">
+        <h2 id="result-title">Resultados</h2>
+        <button id="copy-all" class="button secondary small" type="button">Copiar todos</button>
+      </div>
+      <ul id="results" class="results" aria-labelledby="result-title"></ul>
+      <footer class="panel-footer">
+        <span>Dados de teste · geração local</span>
+        <span id="generator-status" class="status" role="status"></span>
+      </footer>
+    </section>
+
+    <section id="json" class="formatter" role="tabpanel" aria-labelledby="tab-json" hidden></section>
+    <section id="xml" class="formatter" role="tabpanel" aria-labelledby="tab-xml" hidden></section>
+
+    <template id="formatter-template">
+      <form class="card formatter-form">
+        <label class="field editor-field">
+          <span class="entry-label"></span>
+          <textarea class="source" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+        </label>
+        <div class="formatter-actions">
+          <label class="indent-label">Indentação
+            <select class="indent">
+              <option value="2">2 espaços</option>
+              <option value="4">4 espaços</option>
+            </select>
+          </label>
+          <button class="button secondary" type="button" data-action="compact">Compactar</button>
+          <button class="button primary" type="submit">Formatar</button>
+        </div>
+        <p class="error formatter-error" role="alert"></p>
+      </form>
+      <div class="result-heading">
+        <label class="result-label">Resultado</label>
+        <button class="button secondary small" type="button" data-action="copy" disabled>Copiar resultado</button>
+      </div>
+      <textarea class="output" readonly wrap="off" spellcheck="false"></textarea>
+      <footer class="panel-footer">
+        <span>Processamento local</span>
+        <span class="status" role="status"></span>
+      </footer>
+    </template>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
